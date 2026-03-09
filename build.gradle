@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.4.3'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.onclass'
+version = '0.0.1-SNAPSHOT'
+description = 'Report microservice for On-Class bootcamps'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-webflux' // API reactiva.
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb-reactive' // Persistencia reactiva en MongoDB.
+    implementation 'org.springframework.boot:spring-boot-starter-validation' // Validaciones de entrada.
+    implementation 'org.springdoc:springdoc-openapi-starter-webflux-ui:2.8.5' // Documentacion Swagger/OpenAPI.
+
+    compileOnly 'org.projectlombok:lombok' // Reduce boilerplate (constructores, getters, logs).
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'io.projectreactor:reactor-test'
+    testImplementation 'org.mockito:mockito-junit-jupiter'
+
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
