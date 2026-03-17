@@ -1,6 +1,7 @@
 package com.onclass.report.infrastructure.input.rest.router;
 
 import com.onclass.report.infrastructure.input.rest.dto.request.RegisterBootcampReportRequest;
+import com.onclass.report.infrastructure.input.rest.dto.request.SyncBootcampParticipantsRequest;
 import com.onclass.report.infrastructure.input.rest.dto.response.BootcampReportResponse;
 import com.onclass.report.infrastructure.input.rest.dto.response.ErrorResponse;
 import com.onclass.report.infrastructure.input.rest.handler.ReportHandler;
@@ -23,6 +24,9 @@ import static org.springframework.web.reactive.function.server.RequestPredicates
 import static org.springframework.web.reactive.function.server.RequestPredicates.POST;
 import static org.springframework.web.reactive.function.server.RequestPredicates.PUT;
 
+/**
+ * Configura las rutas funcionales y la documentacion OpenAPI del microservicio de reportes.
+ */
 @Configuration
 public class ReportRouter {
 
@@ -70,6 +74,37 @@ public class ReportRouter {
                                     @ApiResponse(
                                             responseCode = "404",
                                             description = "No reports available",
+                                            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
+                                    )
+                            }
+                    )
+            ),
+            @RouterOperation(
+                    path = ReportRoutes.SYNC_PARTICIPANTS_PATH,
+                    method = RequestMethod.PUT,
+                    operation = @Operation(
+                            operationId = "syncBootcampParticipants",
+                            summary = "Sync bootcamp participants",
+                            description = "Updates the participant snapshot of an existing bootcamp report",
+                            requestBody = @RequestBody(
+                                    required = true,
+                                    description = "Payload with current participants enrolled in the bootcamp",
+                                    content = @Content(schema = @Schema(implementation = SyncBootcampParticipantsRequest.class))
+                            ),
+                            responses = {
+                                    @ApiResponse(
+                                            responseCode = "202",
+                                            description = "Participants synchronized",
+                                            content = @Content(schema = @Schema(implementation = BootcampReportResponse.class))
+                                    ),
+                                    @ApiResponse(
+                                            responseCode = "400",
+                                            description = "Invalid payload",
+                                            content = @Content(schema = @Schema(implementation = ErrorResponse.class))
+                                    ),
+                                    @ApiResponse(
+                                            responseCode = "404",
+                                            description = "Bootcamp report not found",
                                             content = @Content(schema = @Schema(implementation = ErrorResponse.class))
                                     )
                             }

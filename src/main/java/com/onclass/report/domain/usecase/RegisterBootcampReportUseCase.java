@@ -6,6 +6,9 @@ import reactor.core.publisher.Mono;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Declara el caso de uso para registrar snapshots de reportes de bootcamp.
+ */
 public interface RegisterBootcampReportUseCase {
 
     Mono<BootcampReport> register(

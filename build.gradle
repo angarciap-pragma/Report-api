@@ -2,6 +2,7 @@ plugins {
     id 'java'
     id 'org.springframework.boot' version '3.4.3'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'jacoco'
 }
 
 group = 'com.onclass'
@@ -21,7 +22,8 @@ repositories {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-webflux' // API reactiva.
     implementation 'org.springframework.boot:spring-boot-starter-data-mongodb-reactive' // Persistencia reactiva en MongoDB.
-    implementation 'org.springframework.boot:spring-boot-starter-validation' // Validaciones de entrada.
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+	implementation 'org.springframework.boot:spring-boot-starter-actuator' // Health checks and metrics
     implementation 'org.springdoc:springdoc-openapi-starter-webflux-ui:2.8.5' // Documentacion Swagger/OpenAPI.
 
     compileOnly 'org.projectlombok:lombok' // Reduce boilerplate (constructores, getters, logs).
@@ -30,6 +32,7 @@ dependencies {
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation 'io.projectreactor:reactor-test'
     testImplementation 'org.mockito:mockito-junit-jupiter'
+    testImplementation 'com.h2database:h2'
 
     testCompileOnly 'org.projectlombok:lombok'
     testAnnotationProcessor 'org.projectlombok:lombok'
@@ -38,4 +41,13 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
 }

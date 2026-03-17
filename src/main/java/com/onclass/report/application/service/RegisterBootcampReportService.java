@@ -12,6 +12,9 @@ import java.util.List;
 
 @Slf4j
 @RequiredArgsConstructor
+/**
+ * Implementa el caso de uso que registra snapshots de reportes de bootcamp.
+ */
 public class RegisterBootcampReportService implements RegisterBootcampReportUseCase {
 
     private final BootcampReportRepositoryPort bootcampReportRepositoryPort;

@@ -7,6 +7,9 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.util.List;
 
+/**
+ * Representa la entidad de dominio que consolida la informacion reportada de un bootcamp.
+ */
 @Getter
 public class BootcampReport {
 
